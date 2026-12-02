@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/guides/tools/rust
 title: "Rust (Experimental)"
 description: "Use experimental native Cargo workspace support with Turborepo."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-02T16:01:16.756Z
+current_date: 2026-12-02T16:01:16.756Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -79,6 +79,20 @@ Turborepo natively registers tasks that are common to all Cargo workspaces.
 | Workspace package                        | `turbo format`           | `cargo fmt --all`                         |
 
 You can use [`--filter`](../../reference/run.md#--filter-string) to target a specific crate in the workspace.
+
+### Affected tests
+
+The workspace package's `test` task runs the tests of the crates that your changes can affect. Turborepo adds `--exclude <crate>` for every other crate, and the task does not run when your changes can affect no test. Without changes, as on a clean checkout of `main`, the task runs every test.
+
+```bash title="Terminal"
+turbo run test
+```
+
+```txt title="Output (stderr)"
+affected tests: acme-rust#test runs the tests of 2 of 14 crates
+```
+
+[Visit the `turbo trace` reference to learn how the tests are selected](../../reference/trace.md#in-turbo-run).
 
 ### Pass Cargo flags
 

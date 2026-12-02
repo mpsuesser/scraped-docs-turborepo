@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/trace
 title: "trace"
 description: "Reference for the experimental `turbo trace` command that selects the tests a change can affect."
-access_date: 2026-12-01T14:43:43.829Z
-current_date: 2026-12-01T14:43:43.829Z
+access_date: 2026-12-02T16:01:16.756Z
+current_date: 2026-12-02T16:01:16.756Z
 ---
 
 Experimental
@@ -44,6 +44,37 @@ The graph's caches, some of which are keyed by this machine's file timestamps, a
 With [`cacheMaxAge`](configuration.md#cachemaxage) or [`cacheMaxSize`](configuration.md#cachemaxsize) set in `turbo.json`, the graph directory is cleaned up at the end of each command the way `.turbo/cache` is cleaned up for task outputs: the shards the current graph does not use are reclaimed first, then the age and size limits are applied to the graph's caches. The shards the graph needs are never evicted.
 
 **Through Turborepo's cache.** In CI, `turbo trace affected` puts the graph it built into Turborepo's cache, under a key made of the commit SHA, the `turbo` version, the operating system and the architecture. A checkout without a graph fetches one before its first build: the graph of `HEAD`, else of the merge base with the base ref, else of one of the merge base's 20 nearest first-parent ancestors. The fetched graph is refreshed against the working tree, so it only saves time: the selection is the same as with a graph built from scratch. The graph goes wherever task outputs go: the local cache, [Remote Caching](../core-concepts/remote-caching.md) (with signatures when enabled), `--cache-dir` and `--cache`. A machine outside CI fetches graphs and never puts one.
+
+## In turbo run
+
+`turbo run` uses the selection for the `test` task that Turborepo infers for a [Cargo workspace](../guides/tools/rust.md#built-in-tasks). The task runs the tests of the crates that your changes can affect. You do not need `TURBO_EXPERIMENTAL_TRACE`, a flag, or a script between `turbo trace affected` and Cargo.
+
+```
+turbo run test
+```
+
+```
+affected tests: acme-rust#test runs the tests of 2 of 14 crates
+```
+
+| Your changes | What `acme-rust#test` runs |
+| --- | --- |
+| Can affect the tests of some crates | `cargo test --workspace --locked --exclude <crate>` for every other crate |
+| Can affect no test | Nothing. The task has no command. |
+| There are none, or they are unknown | `cargo test --workspace --locked`: every test |
+
+The changes are those that [`turbo trace affected`](#turbo-trace-affected) reads without flags. They start at [`TURBO_SCM_BASE`](system-environment-variables.md#turbo_scm_base), else at the base of the pull request or push in GitHub Actions, else at the merge base with `main`. They end at [`TURBO_SCM_HEAD`](system-environment-variables.md#turbo_scm_head), else at the working tree. The changes are unknown when the base is not in the checkout, as in a shallow clone, and outside a git repository.
+
+The `--exclude` arguments are part of the task's command, so they are part of its hash and appear in `--dry` output. Arguments after `--` still go to the test binaries.
+
+A task with a [`command`](../guides/tools/rust.md#create-your-own-tasks) in `turbo.json` runs that command as written. To always run every test, give the task a `command`.
+
+What `turbo run` does not do yet:
+
+- **By crate, not by test.** A crate with one selected test runs all of its tests.
+- **The workspace task only.** The `test` task of one crate (`turbo run test --filter=<crate>`) and the tasks of other test runners run as they are.
+- **No graph from the cache.** `turbo run` builds or refreshes the graph in `.turbo/trace`. It does not fetch one [through Turborepo's cache](#storage-and-caching).
+- **Every test on Windows**, and whenever the selection fails or selects every test.
 
 ## turbo trace affected
 
