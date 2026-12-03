@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/guides/publishing-libraries
 title: "Publishing libraries"
 description: "Learn how to publish libraries to the npm registry from a monorepo."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-03T16:40:35.024Z
+current_date: 2026-12-03T16:40:35.024Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -130,8 +130,8 @@ Once your package has been bundled, you can then publish it to the npm registry.
 
 We recommend taking a look at the Changesets docs. Here's our recommended reading order:
 
-1. [Why use changesets?](https://github.com/changesets/changesets/blob/main/docs/intro-to-using-changesets.md) - an intro that takes you through the fundamentals.
-2. [Installation instructions](https://github.com/changesets/changesets/blob/main/packages/cli/README.md)
+1. [Why use changesets?](https://changesets.dev/guide/why) - an intro that takes you through the fundamentals.
+2. [Installation instructions](https://changesets.dev/guide/getting-started)
 3. If you're using GitHub, consider using the [Changeset GitHub bot](https://github.com/apps/changeset-bot) - a bot to nudge you to add changesets to PR's.
 4. You should also consider adding the [Changesets GitHub action](https://github.com/changesets/action) - a tool which makes publishing extremely easy.
 
