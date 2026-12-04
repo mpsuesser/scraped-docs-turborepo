@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/system-environment-variables
 title: "System environment variables"
 description: "Learn about system variables used by Turborepo."
-access_date: 2026-11-17T18:00:00.473Z
-current_date: 2026-11-17T18:00:00.473Z
+access_date: 2026-12-04T16:34:02.377Z
+current_date: 2026-12-04T16:34:02.377Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -571,19 +571,6 @@ System environment variables are always overridden by flag values provided direc
 
       <td>
         The account identifier associated with your repository. When using [Vercel Remote Cache](https://vercel.com/docs/monorepos/remote-caching#vercel-remote-cache), this is your team's ID.
-      </td>
-    </tr>
-
-    <tr id="turbo_telemetry_message_disabled">
-      <td>
-        <code>
-          TURBO\_TELEMETRY\_MESSAGE\_DISABLED
-        </code>
-      </td>
-
-      <td>
-        Disable the message notifying you that
-        <a href="/docs/telemetry">Telemetry</a> is enabled.
       </td>
     </tr>
 

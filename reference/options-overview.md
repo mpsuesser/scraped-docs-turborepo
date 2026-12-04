@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/options-overview
 title: "Options overview"
 description: "Flags, configurations, and System Environment Variables for Turborepo"
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-04T16:34:02.377Z
+current_date: 2026-12-04T16:34:02.377Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -42,12 +42,11 @@ The three strategies listed above are in order of precedence. Where a flag value
 ### Messages
 
 <div className="options-cheat-sheet-table">
-  | Behavior                       | Flags | Environment Variables                                                                                               | turbo.json                                                                                |
-  | ------------------------------ | ----- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-  | Disable version print          | -     | [`TURBO_PRINT_VERSION_DISABLED`](system-environment-variables.md#turbo_print_version_disabled)         | -                                                                                         |
-  | Disable telemetry message      | -     | [`TURBO_TELEMETRY_MESSAGE_DISABLED`](system-environment-variables.md#turbo_telemetry_message_disabled) | -                                                                                         |
-  | Disable global `turbo` warning | -     | [`TURBO_GLOBAL_WARNING_DISABLED`](system-environment-variables.md#turbo_global_warning_disabled)       | -                                                                                         |
-  | No update notifier             | -     | [`TURBO_NO_UPDATE_NOTIFIER`](system-environment-variables.md#turbo_no_update_notifier)                 | [`noUpdateNotifier`](configuration.md#noupdatenotifier) |
+  | Behavior                       | Flags | Environment Variables                                                                                         | turbo.json                                                                                |
+  | ------------------------------ | ----- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+  | Disable version print          | -     | [`TURBO_PRINT_VERSION_DISABLED`](system-environment-variables.md#turbo_print_version_disabled)   | -                                                                                         |
+  | Disable global `turbo` warning | -     | [`TURBO_GLOBAL_WARNING_DISABLED`](system-environment-variables.md#turbo_global_warning_disabled) | -                                                                                         |
+  | No update notifier             | -     | [`TURBO_NO_UPDATE_NOTIFIER`](system-environment-variables.md#turbo_no_update_notifier)           | [`noUpdateNotifier`](configuration.md#noupdatenotifier) |
 </div>
 
 ### Task running and logs
