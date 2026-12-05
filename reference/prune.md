@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/prune
 title: "prune"
 description: "API reference for the `turbo prune` command"
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-05T19:52:55.398Z
+current_date: 2026-12-05T19:52:55.398Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -172,7 +172,7 @@ Respect `.gitignore` file(s) when copying files to the output directory.
 
 Default: `false`
 
-Exclude in-workspace packages listed only in `devDependencies` when selecting which packages to include in the pruned output. Only workspace packages reachable through `dependencies` (and non-optional peer workspace dependencies) are included. For Bun repositories, references to excluded workspaces are also removed from the pruned manifests and lockfile so the output can be installed with a frozen lockfile.
+Exclude in-workspace packages listed only in `devDependencies` when selecting which packages to include in the pruned output. Only workspace packages reachable through `dependencies` (and non-optional peer workspace dependencies) are included. For Bun and vlt repositories, references to excluded workspaces are also removed from the pruned manifests and lockfile so the output can be installed with a frozen lockfile.
 
 ### Including `globalDependencies`
 

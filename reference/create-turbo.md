@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/create-turbo
 title: "create-turbo"
 description: "Quickly set up a new Turborepo repository from scratch."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-05T19:52:55.398Z
+current_date: 2026-12-05T19:52:55.398Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -139,7 +139,7 @@ aubx create-turbo@latest --example [github-url]
 ## Options
 
 ```txt title="Terminal"
--m, --package-manager to use (choices: "npm", "yarn", "pnpm", "bun", "nub", "aube")
+-m, --package-manager to use (choices: "npm", "yarn", "pnpm", "bun", "vlt", "nub", "aube")
 
 --skip-install: Do not run a package manager install after creating the project (Default: false)
 

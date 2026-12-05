@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/support-policy
 title: "Support policy"
 description: "Learn about Turborepo's Support policy."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-05T19:52:55.398Z
+current_date: 2026-12-05T19:52:55.398Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -21,6 +21,7 @@ lockfile formats.
 | bun 1.2+        | Stable                             |
 | nub 0.8+        | Stable                             |
 | aube 2.2+       | Stable                             |
+| vlt 1.9+        | Experimental                       |
 
 > Package managers have their own release schedules, bugs, and features. While
 > we intend to keep up with new major versions, we likely will not be able to
