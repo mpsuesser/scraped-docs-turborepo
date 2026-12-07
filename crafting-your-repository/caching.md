@@ -2,13 +2,13 @@
 url: https://turborepo.dev/docs/crafting-your-repository/caching
 title: "Caching"
 description: "Configure task caching to avoid repeating work, using fingerprinting for inputs and restoring outputs from cache."
-access_date: 2026-11-18T14:53:52.882Z
-current_date: 2026-11-18T14:53:52.882Z
+access_date: 2026-12-07T15:48:05.658Z
+current_date: 2026-12-07T15:48:05.658Z
 ---
 
 Turborepo uses caching to speed up builds, ensuring you **never do the same work twice**. When your task is cacheable, Turborepo will restore the results of your task from cache using a fingerprint from the first time the task ran.
 
-![12 tasks are being ran in 3 packages, resulting in a ">>> FULL TURBO" cache hit. The total time it takes to restore these tasks from cache is 80 milliseconds.](https://turborepo.dev/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fwhy-turborepo-solution.3jvpui7fq7cfh.png&w=3840&q=75)
+![12 tasks are being run in 3 packages, resulting in a ">>> FULL TURBO" cache hit. The total time it takes to restore these tasks from cache is 80 milliseconds.](https://turborepo.dev/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fwhy-turborepo-solution.3jvpui7fq7cfh.png&w=3840&q=75)
 
 Turborepo's caching results in significant time savings when working locally - and is even more powerful when [Remote Caching](../core-concepts/remote-caching.md) is enabled, sharing a cache among your entire team and CI.
 
@@ -75,13 +75,13 @@ nub run build
 aube run build
 ```
 
-This will result in a cache miss, since you've never ran `turbo` before with this [set of inputs](#task-inputs) in this repository. The inputs are turned into a hash to check for in your local filesystem cache or in [the Remote Cache](../core-concepts/remote-caching.md).
+This will result in a cache miss, since you've never run `turbo` before with this [set of inputs](#task-inputs) in this repository. The inputs are turned into a hash to check for in your local filesystem cache or in [the Remote Cache](../core-concepts/remote-caching.md).
 
 ### Hit the cache
 
 Run `turbo build` again. You will see a message like this:
 
-![A terminal window showing two tasks that have been ran through turbo. They successfully complete in 116 milliseconds.](https://turborepo.dev/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Ffull-turbo.3yje78w9s7u_j.png&w=3840&q=75)
+![A terminal window showing two tasks that have been run through turbo. They successfully complete in 116 milliseconds.](https://turborepo.dev/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Ffull-turbo.3yje78w9s7u_j.png&w=3840&q=75)
 
 Because the inputs' fingerprint is already in the cache, there's no reason to rebuild your applications from zero again. You can restore the results of the previous build from cache, saving resources and time.
 
