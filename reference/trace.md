@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/trace
 title: "trace"
 description: "Reference for the experimental `turbo trace` command that selects the tests a change can affect."
-access_date: 2026-12-02T16:01:16.756Z
-current_date: 2026-12-02T16:01:16.756Z
+access_date: 2026-12-12T16:56:15.998Z
+current_date: 2026-12-12T16:56:15.998Z
 ---
 
 Experimental
@@ -47,7 +47,9 @@ With [`cacheMaxAge`](configuration.md#cachemaxage) or [`cacheMaxSize`](configura
 
 ## In turbo run
 
-`turbo run` uses the selection for the `test` task that Turborepo infers for a [Cargo workspace](../guides/tools/rust.md#built-in-tasks). The task runs the tests of the crates that your changes can affect. You do not need `TURBO_EXPERIMENTAL_TRACE`, a flag, or a script between `turbo trace affected` and Cargo.
+For the `test` task that Turborepo infers for a [Cargo workspace](../guides/tools/rust.md#built-in-tasks), `turbo run` asks nightly Cargo for its [unit graph](https://doc.rust-lang.org/cargo/reference/unstable.html#unit-graph). Cargo plans the workspace test targets and their compilation dependencies without building them. Turborepo traces the files those targets use, including runtime inputs such as fixtures. You do not need `TURBO_EXPERIMENTAL_TRACE`.
+
+If the active Cargo cannot provide a compatible unit graph, `turbo run` runs the full workspace test command. This includes stable Cargo. The standalone `turbo trace affected` command does not require nightly Cargo.
 
 ```
 turbo run test

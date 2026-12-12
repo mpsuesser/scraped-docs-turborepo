@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/guides/tools/rust
 title: "Rust (Experimental)"
 description: "Use experimental native Cargo workspace support with Turborepo."
-access_date: 2026-12-02T16:01:16.756Z
-current_date: 2026-12-02T16:01:16.756Z
+access_date: 2026-12-12T16:56:15.998Z
+current_date: 2026-12-12T16:56:15.998Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -82,7 +82,9 @@ You can use [`--filter`](../../reference/run.md#--filter-string) to target a spe
 
 ### Affected tests
 
-The workspace package's `test` task runs the tests of the crates that your changes can affect. Turborepo adds `--exclude <crate>` for every other crate, and the task does not run when your changes can affect no test. Without changes, as on a clean checkout of `main`, the task runs every test.
+On macOS and Linux, the workspace package's `test` task uses [Cargo's unit graph](https://doc.rust-lang.org/cargo/reference/unstable.html#unit-graph) to select affected crates. This requires nightly Cargo with `--unit-graph` support. Turborepo uses the active toolchain and does not install or switch to nightly for test selection.
+
+Turborepo adds `--exclude <crate>` for every unaffected crate. If no tests are affected, the task does not run. On stable Cargo, on Windows, or when the graph or changes are unavailable, the task runs the full workspace suite. A clean checkout without changes also runs the full suite.
 
 ```bash title="Terminal"
 turbo run test
