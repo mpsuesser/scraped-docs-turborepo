@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/guides/tools/rust
 title: "Rust (Experimental)"
 description: "Use experimental native Cargo workspace support with Turborepo."
-access_date: 2026-12-13T14:47:32.650Z
-current_date: 2026-12-13T14:47:32.650Z
+access_date: 2026-12-14T23:40:58.390Z
+current_date: 2026-12-14T23:40:58.390Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -60,6 +60,8 @@ Cargo packages come in three types:
 - **The root workspace package** uses `[workspace.metadata] name`, depends on every member crate, and runs verification tasks across the whole Cargo workspace.
 
 All three package types can be used as targets for [`--filter`](../../reference/run.md#--filter-string) and [`affected`](../../reference/run.md#--affected) calculations.
+
+If other languages share the name `vercel-blob`, `vercel-blob#test` selects all matching tasks. Use [`--filter=rust:vercel-blob`](../../reference/run.md#filtering-by-toolchain) or `rust:vercel-blob#test` to select only the Rust crate.
 
 ## Built-in tasks
 

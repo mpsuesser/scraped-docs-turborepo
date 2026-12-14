@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/configuration
 title: "Configuring turbo.json"
 description: "Complete reference for all turbo.json configuration options and their behavior."
-access_date: 2026-11-30T18:31:54.990Z
-current_date: 2026-11-30T18:31:54.990Z
+access_date: 2026-12-14T23:40:58.390Z
+current_date: 2026-12-14T23:40:58.390Z
 ---
 
 Configure the behavior of `turbo` by using a `turbo.json` file in your Workspace's root directory. You can also:
@@ -711,6 +711,22 @@ Specify a task dependency between specific package tasks.
 ```
 
 In this `turbo.json`, the `web#lint` task will wait for the `utils#build` task to complete.
+
+#### Package names shared across toolchains
+
+A `package#task` key applies to all packages with that name. In `dependsOn`, the same selector waits for all matching tasks. Prefix the package name with [a toolchain](run.md#filtering-by-toolchain) to target one package.
+
+```
+{
+  "tasks": {
+    "vercel-blob#build": { "cache": true },
+    "rust:vercel-blob#build": { "cache": false },
+    "docs#build": { "dependsOn": ["vercel-blob#build"] }
+  }
+}
+```
+
+Here, `docs#build` waits for every `vercel-blob` build. The Rust definition overrides `cache` only for the Rust crate. To wait for just that crate, use `"dependsOn": ["rust:vercel-blob#build"]`.
 
 ### env
 

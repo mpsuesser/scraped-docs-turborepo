@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/prune
 title: "prune"
 description: "API reference for the `turbo prune` command"
-access_date: 2026-12-05T19:52:55.398Z
-current_date: 2026-12-05T19:52:55.398Z
+access_date: 2026-12-14T23:40:58.390Z
+current_date: 2026-12-14T23:40:58.390Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -17,6 +17,8 @@ Generate a partial monorepo for a target package. The output will be placed into
 ```bash title="Terminal"
 turbo prune [package]
 ```
+
+If multiple toolchains have a package named `sdk`, `turbo prune sdk` keeps all of them and their dependencies. To keep only the Rust crate and its dependencies, use `turbo prune rust:sdk`. [Toolchain prefixes](run.md#filtering-by-toolchain) also work for unique package names.
 
 ### Task dependencies
 

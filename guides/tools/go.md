@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/guides/tools/go
 title: "Go (Experimental)"
 description: "Use experimental native Go workspace support with Turborepo."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-14T23:40:58.390Z
+current_date: 2026-12-14T23:40:58.390Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -70,7 +70,9 @@ Directory filters are unchanged: `--filter=./apps/api` selects by filesystem loc
 
 Keep full module paths in `go.mod` declarations, `require` and `replace` directives, and Go imports. Turborepo retains those paths as dependency-resolution metadata; the derived package name does not change how Go resolves modules. Full module paths are not aliases for Turborepo package names, and package-name overrides are not supported.
 
-Package identities must be unique across the entire Package Graph, including packages from other languages. For example, `example.com/api` and `example.org/api` both derive `api` and cannot coexist as workspace members. A Go module named `api` also collides with a JavaScript package whose `package.json` name is `api`. Resolve collisions by changing the source package name or Go module path so that the derived names differ; changing only the module's domain or parent path does not help.
+Go modules must have distinct package names. For example, `example.com/api` and `example.org/api` both derive `api` and cannot coexist in one Go workspace.
+
+If other languages share the name `api`, `api#test` selects all matching tasks. Use [`--filter=go:api`](../../reference/run.md#filtering-by-toolchain) or `go:api#test` to select only the Go module.
 
 The synthetic `go-workspace` scope depends on every member. That identity is reserved: a module such as `example.com/go-workspace` cannot derive the name `go-workspace`.
 

@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/package-configurations
 title: "Package Configurations"
 description: "Learn how to use Package Configurations to bring greater task flexibility to your monorepo's package."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-14T23:40:58.390Z
+current_date: 2026-12-14T23:40:58.390Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -95,6 +95,8 @@ The `$TURBO_EXTENDS$` marker must be the first element in the array. It works wi
 ### Extending from other packages
 
 Package Configurations can extend from other packages' `turbo.json` files, not just the root. This enables composing shared task configurations across packages.
+
+When packages share a name, `extends` uses the package from the declaring configuration's toolchain. To choose a different one, use a [toolchain prefix](run.md#filtering-by-toolchain), such as `"extends": ["//", "javascript:config"]`. If multiple packages match and none share your toolchain, you must specify a prefix.
 
 Extend from any package by using its `name` from `package.json` in your `extends` array. For example, if you have a Next.js app at `./apps/web` with `"name": "web"` in its `package.json`:
 

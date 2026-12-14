@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/guides/tools/python
 title: "Python (Experimental)"
 description: "Use experimental native uv workspace support with Turborepo."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-14T23:40:58.390Z
+current_date: 2026-12-14T23:40:58.390Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -58,6 +58,8 @@ uv packages come in two types:
 - **The root workspace package** uses `[tool.turbo] name`, depends on every member, and runs verification tasks across the whole uv workspace.
 
 Both package types can be used as targets for [`--filter`](../../reference/run.md#--filter-string) and [`affected`](../../reference/run.md#--affected) calculations.
+
+If other languages share the name `vercel-blob`, `vercel-blob#test` selects all matching tasks. Use [`--filter=python:vercel-blob`](../../reference/run.md#filtering-by-toolchain) or `python:vercel-blob#test` to select only the Python project.
 
 ## Built-in tasks
 
