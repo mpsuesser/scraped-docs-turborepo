@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/system-environment-variables
 title: "System environment variables"
 description: "Learn about system variables used by Turborepo."
-access_date: 2026-12-04T16:34:02.377Z
-current_date: 2026-12-04T16:34:02.377Z
+access_date: 2026-12-16T19:22:06.929Z
+current_date: 2026-12-16T19:22:06.929Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -546,6 +546,22 @@ System environment variables are always overridden by flag values provided direc
         Head used by <code>--affected</code> and
         <code>turbo query affected</code> when calculating what has changed from
         <code>base...head</code>
+      </td>
+    </tr>
+
+    <tr id="turbo_setup_host_tools">
+      <td>
+        <code>
+          TURBO\_SETUP\_HOST\_TOOLS
+        </code>
+      </td>
+
+      <td>
+        Lists runtimes that <code>turbo setup</code> prefers to reuse from
+        <code>PATH</code>. Separate names with commas, for example
+        <code>node,python,go,rust</code>. If a runtime is missing or incompatible,
+        Turbo provisions the version the repository requires. Run setup again if a
+        runtime that Turbo reused changes.
       </td>
     </tr>
 
