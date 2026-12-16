@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/crafting-your-repository/understanding-your-repository
 title: "Understanding your repository"
 description: "Learn how to understand your repository structure using Turborepo."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-16T06:52:32.893Z
+current_date: 2026-12-16T06:52:32.893Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -47,11 +47,12 @@ You can [apply filters](running-tasks.md#using-filters) to `ls`, just like `run`
 
 ## `turbo run`
 
-To determine which tasks can be run in your monorepo, simply call `turbo run` without any tasks. You will get a list of
-tasks and the packages in which they are defined:
+To browse and run tasks in your monorepo, call `turbo run` without any tasks. In an interactive terminal, `turbo` opens a searchable task picker grouped by task or package (respecting flags like `--filter` and `--affected`).
+
+In non-interactive environments (such as CI or piped output), `turbo run` prints the list of tasks and the packages in which they are defined:
 
 ```bash title="Terminal"
-> turbo run
+> turbo run | cat
 No tasks provided, here are some potential ones
 
   lint
