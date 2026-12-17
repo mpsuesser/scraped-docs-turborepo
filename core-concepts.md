@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/core-concepts
 title: "Core concepts"
 description: "Learn about the core concepts behind Turborepo."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-17T03:58:48.749Z
+current_date: 2026-12-17T03:58:48.749Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -25,6 +25,10 @@ Easily share code inside your repository
 #### [Package and Task Graphs](core-concepts/package-and-task-graph.md)
 
 How Turborepo relates your tasks to each other
+
+#### [Managed toolchains](core-concepts/managed-toolchains.md)
+
+Use the same toolchain versions on every machine
 
 ---
 

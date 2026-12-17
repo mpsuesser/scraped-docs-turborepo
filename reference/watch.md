@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/watch
 title: "watch"
 description: "API reference for the `watch` command"
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-17T03:58:48.749Z
+current_date: 2026-12-17T03:58:48.749Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -48,6 +48,18 @@ Caching tasks with Watch Mode is currently experimental, under the `--experiment
 
 ```bash title="Terminal"
 turbo watch your-tasks --experimental-write-cache
+```
+
+### Managed toolchains
+
+With [`futureFlags.experimentalSetup`](configuration.md#experimentalsetup) enabled, a repository with [managed toolchains](../core-concepts/managed-toolchains.md) makes `turbo watch` run every task with the tools that [`turbo setup`](setup.md) installed or recorded, like [`turbo run`](../core-concepts/managed-toolchains.md#how-turbo-run-uses-managed-tools). It checks the installation when it starts and again before every rerun:
+
+- **At startup**, `turbo watch` fails before running any tasks if the tools are missing, damaged, or out of date, and tells you to run `turbo setup`.
+- **Before a rerun**, `turbo watch` stops with the same guidance if a declaration, such as `.nvmrc`, changed without `turbo setup`.
+- **After `turbo setup` changed the tools**, for example when it updated `turbo.lock` while `turbo watch` was running, the next rerun stops and asks you to restart:
+
+```txt title="Terminal"
+Managed tools changed after `turbo watch` started. Restart `turbo watch` to use them.
 ```
 
 ### Task outputs

@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/guides
 title: "Guides"
 description: "Learn how to use your favorite tooling in a Turborepo."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-17T03:58:48.749Z
+current_date: 2026-12-17T03:58:48.749Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -51,6 +51,10 @@ Use your packages outside of your Turborepo
 #### [Handling platforms](guides/handling-platforms.md)
 
 OS, Node.js version, and other factors
+
+#### [Updating turbo.lock](guides/updating-turbo-lock.md)
+
+Keep managed toolchains current with dependency bots
 
 #### [Multi-language support](guides/multi-language.md)
 
