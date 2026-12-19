@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/configuration
 title: "Configuring turbo.json"
 description: "Complete reference for all turbo.json configuration options and their behavior."
-access_date: 2026-12-17T03:58:48.749Z
-current_date: 2026-12-17T03:58:48.749Z
+access_date: 2026-12-19T14:21:50.491Z
+current_date: 2026-12-19T14:21:50.491Z
 ---
 
 Configure the behavior of `turbo` by using a `turbo.json` file in your Workspace's root directory. You can also:
@@ -266,22 +266,6 @@ Enabling this flag changes all task hashes. Existing cache entries are not reuse
 {
   "futureFlags": {
     "hashFilePermissions": true,
-  },
-}
-```
-
-#### experimentalSetup
-
-Default: `false`
-
-Enable experimental managed toolchains with [`turbo setup`](setup.md), [`turbo exec`](exec.md), [`turbo hook`](hook.md), and [`turbo.lock`](../core-concepts/managed-toolchains.md). It must be set in the root `turbo.json` or `turbo.jsonc`.
-
-When disabled, `turbo setup` and `turbo exec` exit with an error, the root [`setup`](#setup) key is rejected, the shell hook activates nothing, and managed commands ignore `turbo.lock`. When enabled, a repository with a root `turbo.lock` (or tools installed by `turbo setup --no-lock`) is managed. The `turbo.lock` schema is still experimental and may change.
-
-```
-{
-  "futureFlags": {
-    "experimentalSetup": true,
   },
 }
 ```
@@ -567,23 +551,6 @@ When enabled, existing top-level keys are moved under `global` with these rename
 | `experimentalObservability` | `global.experimentalObservability` |
 
 `globalDependencies` is renamed to `global.inputs` and its semantics change: files are prepended to every task's `inputs` for per-task hashing instead of contributing to the global hash. This allows individual tasks to exclude specific global files via negation globs.
-
-### setup
-
-```
-{
-  "futureFlags": {
-    "experimentalSetup": true,
-  },
-  "setup": {
-    "dependencies": "skip",
-  },
-}
-```
-
-Repository defaults for [`turbo setup`](setup.md), such as tools-only setup, skipping a toolchain, choosing additional-tool registries or dependency install order, downloading from mirrors, or declaring [additional tools](additional-tools.md). Requires [`futureFlags.experimentalSetup`](#experimentalsetup), and is only allowed in the root `turbo.json` or `turbo.jsonc`.
-
-[Visit the Setup policy reference to learn more](setup-policy.md).
 
 ## Defining tasks
 

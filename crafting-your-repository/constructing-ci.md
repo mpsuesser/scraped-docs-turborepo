@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/crafting-your-repository/constructing-ci
 title: "Constructing CI"
 description: "Learn how Turborepo can help you efficiently complete all the necessary tasks and accelerate your development workflow."
-access_date: 2026-12-17T03:58:48.749Z
-current_date: 2026-12-17T03:58:48.749Z
+access_date: 2026-12-19T14:21:50.491Z
+current_date: 2026-12-19T14:21:50.491Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -176,39 +176,6 @@ irm https://turborepo.dev/install.ps1 | iex
 ```
 
 > Standalone releases start at 2.11.5. To use an older version, install it with your package manager instead.
-
-### Managed toolchains in CI
-
-Managed toolchains require [`futureFlags.experimentalSetup`](../reference/configuration.md#experimentalsetup) in your root `turbo.json` or `turbo.jsonc`, with `turbo.lock` committed. In a repository with [managed toolchains](../core-concepts/managed-toolchains.md), install the standalone `turbo` binary, then run [`turbo setup`](../reference/setup.md) before your tasks. Your CI image doesn't need Node.js or a package manager:
-
-```yaml title=".github/workflows/ci.yml"
-steps:
-  - uses: actions/checkout@v4
-  - run: curl -fsSL https://turborepo.dev/install | sh
-  - run: turbo setup
-  - run: turbo run build test
-```
-
-In CI, `turbo setup` installs exactly what `turbo.lock` records, and fails if `turbo.lock` doesn't match your declarations. See [Using `turbo setup` in CI](../core-concepts/managed-toolchains.md#using-turbo-setup-in-ci).
-
-#### Cache the tool store
-
-`turbo setup` installs tools into a [tool store](../core-concepts/managed-toolchains.md#where-tools-are-stored) outside the repository. To skip downloading them in every job, point `TURBO_TOOL_STORE` at a directory outside the checkout and cache it, keyed on `turbo.lock`:
-
-```yaml title=".github/workflows/ci.yml"
-steps:
-  - uses: actions/checkout@v4
-  - run: curl -fsSL https://turborepo.dev/install | sh
-  - run: echo "TURBO_TOOL_STORE=$RUNNER_TEMP/turbo-tools" >> "$GITHUB_ENV"
-  - uses: actions/cache@v4
-    with:
-      path: ${{ runner.temp }}/turbo-tools
-      key: turbo-tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('turbo.lock') }}
-  - run: turbo setup
-  - run: turbo run build test
-```
-
-`TURBO_TOOL_STORE` must be an absolute path outside the repository. With a restored store, `turbo setup` reuses the tools in it and downloads nothing, but it still runs, because each checkout needs its own setup record. `turbo setup` trusts the tools in a restored store without re-hashing them, so cache only a store you trust. To re-hash them, run [`turbo setup --check`](../reference/setup.md#--check) after `turbo setup`.
 
 ### Use `turbo run` in CI
 

@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference
 title: "Turborepo API reference"
 description: "Learn about Turborepo's APIs using the reference."
-access_date: 2026-12-17T03:58:48.749Z
-current_date: 2026-12-17T03:58:48.749Z
+access_date: 2026-12-19T14:21:50.491Z
+current_date: 2026-12-19T14:21:50.491Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -16,17 +16,9 @@ Turborepo's API reference is broken up into the following sections:
 
 Configure the behavior of \`turbo\`.
 
-#### [Setup policy](reference/setup-policy.md)
-
-Choose how \`turbo setup\` prepares each toolchain.
-
 #### [Package Configurations](reference/package-configurations.md)
 
 Create configurations specific to a package.
-
-#### [Additional tools](reference/additional-tools.md)
-
-Declare custom CLIs for \`turbo setup\` to install.
 
 #### [System environment variables](reference/system-environment-variables.md)
 
@@ -49,22 +41,6 @@ Dependency-aware, single-process task watcher.
 #### [prune](reference/prune.md)
 
 Create partial monorepos for target workspaces.
-
-#### [setup](reference/setup.md)
-
-Install the toolchains your repository declares.
-
-#### [exec](reference/exec.md)
-
-Run a command with your repository's managed toolchains.
-
-#### [hook](reference/hook.md)
-
-Activate managed toolchains in your shell.
-
-#### [Managed toolchain platforms](reference/managed-toolchain-platforms.md)
-
-Where managed toolchains work today.
 
 #### [boundaries](reference/boundaries.md)
 

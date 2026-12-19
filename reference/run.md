@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/reference/run
 title: "run"
 description: "API reference for the `turbo run` command"
-access_date: 2026-12-17T03:58:48.749Z
-current_date: 2026-12-17T03:58:48.749Z
+access_date: 2026-12-19T14:21:50.491Z
+current_date: 2026-12-19T14:21:50.491Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -41,10 +41,6 @@ The picker supports:
 - Running the focused or selected tasks with `Enter` (or canceling with `Esc` / `Ctrl+C`)
 
 Flags such as `--filter`, `--affected`, and `--dry` narrow the tasks shown in the picker and are preserved when the selected tasks run. In CI, non-interactive or redirected output, `TERM=dumb`, or repositories with no configured executable tasks, `turbo run` prints the available tasks and exits with status `1`.
-
-### Managed toolchains
-
-With [`futureFlags.experimentalSetup`](configuration.md#experimentalsetup) enabled, a repository with [managed toolchains](../core-concepts/managed-toolchains.md) makes `turbo run` use the Node.js and package manager versions that [`turbo setup`](setup.md) installed or recorded (including host runtimes reused through `TURBO_SETUP_HOST_TOOLS`) for every task, in both strict and loose [environment modes](#--env-mode-option). It never installs tools itself. If the installation is missing or out of date, `turbo run` fails before running any tasks and tells you to run `turbo setup`. To run other commands with the same tools, use [`turbo exec`](exec.md). Without the flag, `turbo run` ignores `turbo.lock`.
 
 ## Options
 

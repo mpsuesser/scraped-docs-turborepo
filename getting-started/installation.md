@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/getting-started/installation
 title: "Installation"
 description: "Learn how to get started with Turborepo."
-access_date: 2026-12-17T03:58:48.749Z
-current_date: 2026-12-17T03:58:48.749Z
+access_date: 2026-12-19T14:21:50.491Z
+current_date: 2026-12-19T14:21:50.491Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -73,15 +73,7 @@ curl -fsSL https://turborepo.dev/install | sh
 irm https://turborepo.dev/install.ps1 | iex
 ```
 
-On Windows arm64, the installer stops instead of installing the x64 build to run under emulation. Use `turbo` in WSL, or install it with your package manager.
-
 > See the [support policy](../support-policy.md#platforms) for supported platforms.
-
-On macOS and Linux, the installer adds `turbo` to `PATH` in your shell profile. Pass `--no-modify-path` (or set `TURBO_NO_MODIFY_PATH=1`) to leave your shell profiles untouched.
-
-On Windows, the installer adds `turbo` to your user `PATH`. Pass `-NoModifyPath` to leave `PATH` unchanged.
-
-The installer doesn't add the [shell hook](../reference/hook.md), which puts a repository's [managed toolchains](../core-concepts/managed-toolchains.md) on `PATH` at your prompt. To use it, add it to your shell profile yourself.
 
 > The binaries are also available directly in the [GitHub release assets](https://github.com/vercel/turborepo/releases), starting with 2.11.5. To install an older version, use your package manager.
 
@@ -98,18 +90,6 @@ After installing `turbo`, you can run commands from your terminal. For example:
 #### Using global `turbo` in CI
 
 To use the global binary in CI, see [Constructing CI](../crafting-your-repository/constructing-ci.md#global-turbo-in-ci).
-
-#### Uninstalling global `turbo`
-
-On macOS and Linux, run the installer with `--uninstall` (or set `TURBO_UNINSTALL=1`). If you installed with `--install-dir` or `TURBO_INSTALL_DIR`, pass the same directory.
-
-```sh title="Terminal"
-curl -fsSL https://turborepo.dev/install | sh -s -- --uninstall
-```
-
-Uninstalling removes only what the installer added: the `turbo` binary in the install directory, plus the lines it marked in your shell profiles with `# Turborepo standalone installer PATH`, and the `# Turborepo standalone installer shell hook` lines that older installers added. If you haven't edited those lines, your profiles return to what they contained before you installed. Other `turbo` installations, symlinks, and lines you wrote yourself stay in place, and the installer reports what it removed and what it left.
-
-The Windows installer has no uninstall option. To uninstall on Windows, delete `turbo.exe` from the install directory and remove that directory from your user `PATH`.
 
 ### Repository installation
 
@@ -152,16 +132,6 @@ aube add turbo --save-dev
 ```
 
 When you invoke the global binary from this repository, it uses the installed local version instead.
-
-On macOS and Linux, the global `turbo` replaces itself with the local `turbo`, so signals, Ctrl+C, and the exit code, including `128` plus the signal number when a signal stops it, are the local `turbo`'s. On Windows, the local `turbo` runs in a job object, so terminating the global `turbo` also terminates the local one and every process it started.
-
-> On macOS and Linux, `turbo run` starts each task in its own process group.
-> `SIGTERM` and Ctrl+C stop tasks, but killing `turbo` with `SIGKILL` leaves
-> them running, with or without a local `turbo`. If your global `turbo` comes
-> from the npm package, killing its Node.js launcher with `SIGKILL` also
-> leaves the native `turbo` running.
-
-In a repository with [managed toolchains](../core-concepts/managed-toolchains.md), the global `turbo` hands off only to a local version that supports the repository's managed tools. See [Repository-local `turbo`](../core-concepts/managed-toolchains.md#repository-local-turbo).
 
 ---
 
