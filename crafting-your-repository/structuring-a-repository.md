@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/crafting-your-repository/structuring-a-repository
 title: "Structuring a repository"
 description: "Start by creating a repository using the conventions of the ecosystem."
-access_date: 2026-11-16T18:00:15.148Z
-current_date: 2026-11-16T18:00:15.148Z
+access_date: 2026-12-22T04:46:36.773Z
+current_date: 2026-12-22T04:46:36.773Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -373,7 +373,7 @@ A lockfile is key to reproducible behavior for both your package manager and `tu
 
 ## Anatomy of a package
 
-It's often best to start thinking about designing a package as its own unit within the Workspace. At a high-level, each package is almost like its own small "project", with its own `package.json`, tooling configuration, and source code. There are limits to this idea—but its a good mental model to *start* from.
+It's often best to start thinking about designing a package as its own unit within the Workspace. At a high-level, each package is almost like its own small "project", with its own `package.json`, tooling configuration, and source code. There are limits to this idea—but it's a good mental model to *start* from.
 
 Additionally, a package has specific entrypoints that other packages in your Workspace can use to access the package, specified by [`exports`](#exports).
 

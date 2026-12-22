@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/crafting-your-repository/using-environment-variables
 title: "Using environment variables"
 description: "Learn how to handle environments for your applications."
-access_date: 2026-10-16T19:42:51.265Z
-current_date: 2026-10-16T19:42:51.265Z
+access_date: 2026-12-22T04:46:36.773Z
+current_date: 2026-12-22T04:46:36.773Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -117,7 +117,7 @@ Use [the `--env-mode` flag](../reference/run.md#--env-mode-option) to enable Loo
 turbo run build --env-mode=loose
 ```
 
-As long as the environment variable is available when `turbo` is ran, your script will be able to use it. However, this also **lets you accidentally forget to account for an environment variable in your configuration much more easily**, allowing the task to hit cache when it shouldn't.
+As long as the environment variable is available when `turbo` is run, your script will be able to use it. However, this also **lets you accidentally forget to account for an environment variable in your configuration much more easily**, allowing the task to hit cache when it shouldn't.
 
 For example, you may have some code in your application that fetches data from an API, using an environment variable for the base URL:
 
@@ -173,7 +173,7 @@ You can capture multiple `.env` files at once using a `*`.
 > `.env` files can load variables into the task runtime even when the
 > environment variables have not been added to [the `env`
 > key](../reference/configuration.md#env). Ensure that you add your environment
-> variables for your builds the `env` key for CI and production builds.
+> variables for your builds to the `env` key for CI and production builds.
 
 ## Best practices
 
