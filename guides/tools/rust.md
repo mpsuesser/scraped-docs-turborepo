@@ -2,8 +2,8 @@
 url: https://turborepo.dev/docs/guides/tools/rust
 title: "Rust (Experimental)"
 description: "Use experimental native Cargo workspace support with Turborepo."
-access_date: 2026-12-14T23:40:58.390Z
-current_date: 2026-12-14T23:40:58.390Z
+access_date: 2026-12-26T21:44:36.311Z
+current_date: 2026-12-26T21:44:36.311Z
 ---
 
 > For an index of all documentation, see [/llms.txt](https://turborepo.dev/llms.txt).
@@ -81,6 +81,32 @@ Turborepo natively registers tasks that are common to all Cargo workspaces.
 | Workspace package                        | `turbo format`           | `cargo fmt --all`                         |
 
 You can use [`--filter`](../../reference/run.md#--filter-string) to target a specific crate in the workspace.
+
+### Inspect and run a crate's test targets
+
+When a crate has multiple test targets, Turborepo can infer `test:lib`, `test:doc`, `test:bin:<name>`, and `test:integration:<name>` from Cargo metadata. The crate's `test` task depends on those tasks instead of running the tests again. Each task uses Cargo to build and run its target.
+
+For example, if `app` has `tests/smoke.rs`, you can inspect the graph and run just that integration test target:
+
+```bash title="Terminal"
+turbo run app#test --dry=json
+turbo run app#test:integration:smoke
+```
+
+Configure an inferred target like any other task. This example disables caching for the smoke tests and makes them wait for `db:setup`:
+
+```json title="turbo.json"
+{
+  "tasks": {
+    "app#test:integration:smoke": {
+      "cache": false,
+      "dependsOn": ["db:setup"]
+    }
+  }
+}
+```
+
+Turborepo keeps the original package command when you configure the parent `test` task, use `--only`, pass arguments to `test`, or Cargo reports targets it cannot safely split, such as examples or targets with required features. Workspace-wide tests still run through Cargo in one task so Cargo resolves features across the selected crates.
 
 ### Affected tests
 
